@@ -1,0 +1,28 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: css-dep
+  namespace: {{ .Values.metadata.testns }}
+spec:
+  replicas: 3
+  minReadySeconds: 10
+  selector:
+    matchLabels:
+      app: css-app
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
+  template:
+    metadata:
+      labels:
+        app: css-app
+    spec:
+      containers:
+      - name: css-con
+        image: {{ .Values.testimage }}
+        ports:
+        - containerPort: 80
+          protocol: TCP
